@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidi — proposed benchmarks</title>
+<meta name="description" content="Explore Vidi's proposed VUE-TR-V2, VUE-STG, VUE-Plot and VUE-VP benchmarks: creation scenarios, task illustrations, published dataset statistics and evaluation protocols.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1797310303038856280">
+<link rel="stylesheet" href="assets/section-flow.css?v=1797310303038856280">
+<link rel="stylesheet" href="assets/benchmarks.css?v=1797310303038856280">
+</head>
+<body class="benchmarks-page">
+<nav class="nav" aria-label="Main">
+
+<div class="wrap nav-in">
+    <a class="brand" href="index.html">Vid<span>i</span></a>
+    <a class="link" href="index.html">Overview</a>
+    <a class="link" href="benchmarks.html" aria-current="page">Benchmarks</a>
+    <a class="link" href="https://arxiv.org/abs/2612.21337" data-report="latest">Report</a>
+    <a class="link" href="https://github.com/bytedance/vidi">Code</a>
+    <span class="spacer"></span>
+    <a class="btn btn-quiet" href="https://vidi.byteintl.com/">Live demo</a>
+  </div>
+</nav>
+
+<nav class="chapter-rail" aria-label="Benchmark sections"><a class="chapter-link" href="#suite" aria-label="Overview" data-title="Overview" aria-current="location"><span>01</span></a><a class="chapter-link" href="#vue-tr-v2" aria-label="VUE-TR-V2" data-title="VUE-TR-V2"><span>02</span></a><a class="chapter-link" href="#vue-stg" aria-label="VUE-STG" data-title="VUE-STG"><span>03</span></a><a class="chapter-link" href="#vue-plot" aria-label="VUE-Plot" data-title="VUE-Plot"><span>04</span></a><a class="chapter-link" href="#vue-vp" aria-label="VUE-VP" data-title="VUE-VP"><span>05</span></a></nav>
+
+<main>
+<header class="benchmark-panel bench-hero" id="suite" aria-labelledby="suite-title">
+<div class="chapter-content">
+<div class="wrap">
+<p class="eyebrow">The Vidi benchmark suite</p>
+<h1 id="suite-title">Benchmarks proposed<br>for creation scenarios.</h1>
+<p class="hero-lede">Four benchmarks proposed across the Vidi series, connecting fine-grained video understanding with creation.</p>
+<nav class="suite-grid" aria-label="Choose a benchmark"><a class="chapter-link suite-card interval" href="#vue-tr-v2"><span class="suite-number">01 / When</span><svg viewBox="0 0 114 48" aria-hidden="true">
+<path d="M4 24h104M18 14v20m70-20v20"/><rect x="26" y="17" width="28" height="14" rx="3"/><rect x="68" y="17" width="16" height="14" rx="3"/></svg><strong>VUE-TR-V2</strong><span class="suite-description">Find the right moment.</span><span class="suite-scale">847 videos · 1,600 queries</span><i class="suite-go" aria-hidden="true">↗</i></a><a class="chapter-link suite-card boxes" href="#vue-stg"><span class="suite-number">02 / Where</span><svg viewBox="0 0 114 48" aria-hidden="true"><rect x="4" y="6" width="30" height="36" rx="3"/><rect x="42" y="6" width="30" height="36" rx="3"/><rect x="80" y="6" width="30" height="36" rx="3"/>
+<path d="M13 13h12v21H13zM52 10h12v21H52zM87 17h12v19H87z"/></svg><strong>VUE-STG</strong><span class="suite-description">Locate an entity through time.</span><span class="suite-scale">982 videos · 12,147 boxes</span><i class="suite-go" aria-hidden="true">↗</i></a><a class="chapter-link suite-card story" href="#vue-plot"><span class="suite-number">03 / Who &amp; why</span><svg viewBox="0 0 114 48" aria-hidden="true"><circle cx="24" cy="17" r="7"/><circle cx="55" cy="17" r="7"/>
+<path d="M12 39q0-14 12-14t12 14M43 39q0-14 12-14t12 14M79 10h30M79 23h25M79 36h18"/></svg><strong>VUE-Plot</strong><span class="suite-description">Understand people and stories.</span><span class="suite-scale">Character + Reasoning tracks</span><i class="suite-go" aria-hidden="true">↗</i></a><a class="chapter-link suite-card layers" href="#vue-vp"><span class="suite-number">04 / Structure</span><svg viewBox="0 0 114 48" aria-hidden="true">
+<path d="M4 12h104M4 24h104M4 36h104M37 6v36M80 6v36"/>
+<path d="M9 12h20m21 12h23m11 12h18"/></svg><strong>VUE-VP</strong><span class="suite-description">Recover audiovisual structure.</span><span class="suite-scale">Tracks · identities · cuts · speech</span><i class="suite-go" aria-hidden="true">↗</i></a></nav>
+<div class="suite-foot"><span>One suite. Four perspectives on video.</span><a href="https://github.com/bytedance/vidi">Explore the Vidi series ↗</a></div>
+</div>
+</div>
+<div class="benchmark-edge"><a class="open-next chapter-link" href="#vue-tr-v2" aria-label="Continue to VUE-TR-V2"><svg class="next-shape" viewBox="0 0 152 28" aria-hidden="true">
+<path d="M0 28V24C20 24 30 24 40 15C48 5 56 0 76 0C96 0 104 5 112 15C122 24 132 24 152 24V28Z"/>
+<path class="tab-rim" d="M0 24C20 24 30 24 40 15C48 5 56 0 76 0C96 0 104 5 112 15C122 24 132 24 152 24"/></svg><svg class="next-arrow" viewBox="0 0 24 24" aria-hidden="true">
+<path class="arrow-head" d="M7 12l5-5 5 5"/>
+<path class="arrow-trail" d="M7 18l5-5 5 5"/></svg></a></div>
+</header>
+<section class="benchmark-panel benchmark-section" id="vue-tr-v2" aria-labelledby="vue-tr-v2-title">
+<div class="chapter-content">
+<div class="wrap">
+<header class="benchmark-heading">
+<p class="eyebrow">01 / Temporal retrieval</p>
+<h2 id="vue-tr-v2-title">VUE-TR-V2</h2>
+<p class="benchmark-tagline">Find the moment that matches.</p>
+</header>
+<div class="benchmark-layout">
+<div class="benchmark-copy">
+<p class="benchmark-description">Retrieve one or more relevant time ranges from a video using a query.</p>
+<dl class="protocol">
+<div><dt>Input</dt><dd>A video and a query.</dd></div>
+<div><dt>Output</dt><dd>One or more relevant time ranges.</dd></div>
+<div><dt>Evaluation</dt><dd>Temporal IoU, precision and recall AUC; IoU AUC is the primary metric.</dd></div>
+</dl>
+<p class="creation-use"><b>For creation</b> Clip search, selection and precise trimming.</p>
+</div>
+<!-- statistics:vue-tr-v2 -->
+<div class="benchmark-visual complete-statistics">
+<dl class="dataset-stats">
+<div><dt>Videos</dt><dd>847</dd></div>
+<div><dt>Queries</dt><dd>1,600</dd></div>
+<div><dt>Duration buckets</dt><dd>5</dd></div>
+<div><dt>Videos &gt; 1 hour</dt><dd>39</dd></div>
+</dl>
+<div class="stat-tabs" role="tablist" aria-label="VUE-TR-V2 statistics views" data-stat-tabs>
+<button type="button" role="tab" id="vue-tr-v2-scale-tab" aria-controls="vue-tr-v2-scale-view" aria-selected="true" tabindex="0">Dataset scale</button>
+<button type="button" role="tab" id="vue-tr-v2-mix-tab" aria-controls="vue-tr-v2-mix-view" aria-selected="false" tabindex="-1">Query mix</button>
+</div>
+<div id="vue-tr-v2-scale-view" class="stat-view" role="tabpanel" aria-labelledby="vue-tr-v2-scale-tab"><figure class="scale-chart" aria-labelledby="vue-tr-v2-scale-title">
+<div class="chart-heading"><h4 id="vue-tr-v2-scale-title">Duration &amp; dataset scale</h4><span>Duration in minutes</span></div>
+<table class="scale-matrix"><caption class="visually-hidden">VUE-TR-V2 complete dataset statistics by duration in minutes</caption>
+<thead><tr><th scope="col">Duration</th><th scope="col">Videos</th><th scope="col">Queries</th><th scope="col">Hours</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span>&lt; 1</span><small>Ultra-short</small></th><td data-metric="videos" data-value="66" class="video-cell"><b>66</b><div class="matrix-track" aria-hidden="true"><i style="width:20.952381%"></i></div></td><td data-metric="queries" data-value="134"><b>134</b></td><td data-metric="hours" data-value="0.74"><b>0.74</b></td></tr>
+<tr><th scope="row"><span>1–10</span><small>Short</small></th><td data-metric="videos" data-value="230" class="video-cell"><b>230</b><div class="matrix-track" aria-hidden="true"><i style="width:73.015873%"></i></div></td><td data-metric="queries" data-value="390"><b>390</b></td><td data-metric="hours" data-value="19.85"><b>19.85</b></td></tr>
+<tr><th scope="row"><span>10–30</span><small>Medium</small></th><td data-metric="videos" data-value="315" class="video-cell"><b>315</b><div class="matrix-track" aria-hidden="true"><i style="width:100.000000%"></i></div></td><td data-metric="queries" data-value="430"><b>430</b></td><td data-metric="hours" data-value="97.08"><b>97.08</b></td></tr>
+<tr><th scope="row"><span>30–60</span><small>Long</small></th><td data-metric="videos" data-value="197" class="video-cell"><b>197</b><div class="matrix-track" aria-hidden="true"><i style="width:62.539683%"></i></div></td><td data-metric="queries" data-value="426"><b>426</b></td><td data-metric="hours" data-value="145.95"><b>145.95</b></td></tr>
+<tr><th scope="row"><span>&gt; 60</span><small>Ultra-long</small></th><td data-metric="videos" data-value="39" class="video-cell"><b>39</b><div class="matrix-track" aria-hidden="true"><i style="width:12.380952%"></i></div></td><td data-metric="queries" data-value="220"><b>220</b></td><td data-metric="hours" data-value="47.5"><b>47.50</b></td></tr>
+</tbody><tfoot><tr><th scope="row">Total</th><td data-metric="videos" data-value="847"><b>847</b></td><td data-metric="queries" data-value="1600"><b>1,600</b></td><td data-metric="hours" data-value="310.72"><b>310.72</b></td></tr></tfoot></table>
+<figcaption>Bars show video counts. Hours follow the published Table 4.</figcaption>
+</figure></div>
+<div id="vue-tr-v2-mix-view" class="stat-view" role="tabpanel" aria-labelledby="vue-tr-v2-mix-tab" hidden><div class="distribution-grid query-mixes">
+<figure class="mix-chart" role="img" aria-labelledby="vue-tr-v2-modality-title vue-tr-v2-modality-caption" data-distribution="modality">
+<div class="chart-heading"><h4 id="vue-tr-v2-modality-title">Query modality</h4></div>
+<div class="mix-strip" aria-hidden="true"><i style="width:45%;background:#627F96"></i><i style="width:18%;background:#A97892"></i><i style="width:37%;background:#8CA99B"></i></div>
+<dl class="mix-legend"><div data-value="45" style="--swatch:#627F96"><dt><span>Vision</span></dt><dd>45%</dd></div><div data-value="18" style="--swatch:#A97892"><dt><span>Audio</span></dt><dd>18%</dd></div><div data-value="37" style="--swatch:#8CA99B"><dt><span>Vision + audio</span></dt><dd>37%</dd></div></dl>
+<figcaption id="vue-tr-v2-modality-caption">Published proportions · Figure 5<span class="visually-hidden"> Vision: 45%. Audio: 18%. Vision + audio: 37%.</span></figcaption>
+</figure>
+<figure class="mix-chart" role="img" aria-labelledby="vue-tr-v2-format-title vue-tr-v2-format-caption" data-distribution="format">
+<div class="chart-heading"><h4 id="vue-tr-v2-format-title">Query format</h4></div>
+<div class="mix-strip" aria-hidden="true"><i style="width:27%;background:#627F96"></i><i style="width:36%;background:#A97892"></i><i style="width:37%;background:#8CA99B"></i></div>
+<dl class="mix-legend"><div data-value="27" style="--swatch:#627F96"><dt><span>Keyword</span></dt><dd>27%</dd></div><div data-value="36" style="--swatch:#A97892"><dt><span>Phrase</span></dt><dd>36%</dd></div><div data-value="37" style="--swatch:#8CA99B"><dt><span>Sentence</span></dt><dd>37%</dd></div></dl>
+<figcaption id="vue-tr-v2-format-caption">Published proportions · Figure 5<span class="visually-hidden"> Keyword: 27%. Phrase: 36%. Sentence: 37%.</span></figcaption>
+</figure></div></div>
+</div>
+<!-- /statistics:vue-tr-v2 -->
+</div>
+<p class="source-note"><span>Published dataset statistics</span><a href="https://arxiv.org/abs/2511.19529">Vidi 2.5 report · §3.2 ↗</a></p>
+</div>
+</div>
+<div class="benchmark-edge"><a class="open-next chapter-link" href="#vue-stg" aria-label="Continue to VUE-STG"><svg class="next-shape" viewBox="0 0 152 28" aria-hidden="true">
+<path d="M0 28V24C20 24 30 24 40 15C48 5 56 0 76 0C96 0 104 5 112 15C122 24 132 24 152 24V28Z"/>
+<path class="tab-rim" d="M0 24C20 24 30 24 40 15C48 5 56 0 76 0C96 0 104 5 112 15C122 24 132 24 152 24"/></svg><svg class="next-arrow" viewBox="0 0 24 24" aria-hidden="true">
+<path class="arrow-head" d="M7 12l5-5 5 5"/>
+<path class="arrow-trail" d="M7 18l5-5 5 5"/></svg></a></div>
+</section>
+<section class="benchmark-panel benchmark-section" id="vue-stg" aria-labelledby="vue-stg-title">
+<div class="chapter-content">
+<div class="wrap">
+<header class="benchmark-heading">
+<p class="eyebrow">02 / Spatio-temporal grounding</p>
+<h2 id="vue-stg-title">VUE-STG</h2>
+<p class="benchmark-tagline">The right entity. The right frames.</p>
+</header>
+<div class="benchmark-layout">
+<div class="benchmark-copy">
+<p class="benchmark-description">Find an entity in space and time. Ground its bounding-box tube as position, size and viewpoint change.</p>
+<dl class="protocol">
+<div><dt>Input</dt><dd>A video and an entity query.</dd></div>
+<div><dt>Output</dt><dd>Time ranges and the entity’s bounding boxes.</dd></div>
+<div><dt>Evaluation</dt><dd>tIoU, vIoU and vIoU-Intersection; temporal and spatial precision / recall.</dd></div>
+</dl>
+<p class="creation-use"><b>For creation</b> Object-aware cropping, reframing and localization.</p>
+</div>
+<!-- statistics:vue-stg -->
+<div class="benchmark-visual complete-statistics">
+<dl class="dataset-stats">
+<div><dt>Videos</dt><dd>982</dd></div>
+<div><dt>Queries / tubes</dt><dd>1,600</dd></div>
+<div><dt>Annotated boxes</dt><dd>12,147</dd></div>
+<div><dt>Video hours</dt><dd>204.79</dd></div>
+</dl>
+<figure class="scale-chart" aria-labelledby="vue-stg-scale-title">
+<div class="chart-heading"><h4 id="vue-stg-scale-title">Duration &amp; dataset scale</h4><span>Duration in minutes</span></div>
+<table class="scale-matrix"><caption class="visually-hidden">VUE-STG complete dataset statistics by duration in minutes</caption>
+<thead><tr><th scope="col">Duration</th><th scope="col">Videos</th><th scope="col">Queries / tubes</th><th scope="col">Boxes</th><th scope="col">Hours</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span>&lt; 1</span><small>Ultra-short</small></th><td data-metric="videos" data-value="126" class="video-cell"><b>126</b><div class="matrix-track" aria-hidden="true"><i style="width:22.419929%"></i></div></td><td data-metric="queries" data-value="206"><b>206</b></td><td data-metric="boxes" data-value="1063"><b>1,063</b></td><td data-metric="hours" data-value="0.82"><b>0.82</b></td></tr>
+<tr><th scope="row"><span>1–10</span><small>Short</small></th><td data-metric="videos" data-value="294" class="video-cell"><b>294</b><div class="matrix-track" aria-hidden="true"><i style="width:52.313167%"></i></div></td><td data-metric="queries" data-value="461"><b>461</b></td><td data-metric="boxes" data-value="3741"><b>3,741</b></td><td data-metric="hours" data-value="26.28"><b>26.28</b></td></tr>
+<tr><th scope="row"><span>10–30</span><small>Medium</small></th><td data-metric="videos" data-value="562" class="video-cell"><b>562</b><div class="matrix-track" aria-hidden="true"><i style="width:100.000000%"></i></div></td><td data-metric="queries" data-value="933"><b>933</b></td><td data-metric="boxes" data-value="7343"><b>7,343</b></td><td data-metric="hours" data-value="177.69"><b>177.69</b></td></tr>
+</tbody><tfoot><tr><th scope="row">Total</th><td data-metric="videos" data-value="982"><b>982</b></td><td data-metric="queries" data-value="1600"><b>1,600</b></td><td data-metric="boxes" data-value="12147"><b>12,147</b></td><td data-metric="hours" data-value="204.79"><b>204.79</b></td></tr></tfoot></table>
+<figcaption>Bars show video counts. Complete video, tube, box and hour totals from Table 1.</figcaption>
+</figure>
+</div>
+<!-- /statistics:vue-stg -->
+</div>
+<p class="source-note"><span>Published dataset statistics</span><a href="https://arxiv.org/abs/2511.19529">Vidi 2.5 report · §3.1 ↗</a></p>
+</div>
+</div>
+<div class="benchmark-edge"><a class="open-next chapter-link" href="#vue-plot" aria-label="Continue to VUE-Plot"><svg class="next-shape" viewBox="0 0 152 28" aria-hidden="true">
+<path d="M0 28V24C20 24 30 24 40 15C48 5 56 0 76 0C96 0 104 5 112 15C122 24 132 24 152 24V28Z"/>
+<path class="tab-rim" d="M0 24C20 24 30 24 40 15C48 5 56 0 76 0C96 0 104 5 112 15C122 24 132 24 152 24"/></svg><svg class="next-arrow" viewBox="0 0 24 24" aria-hidden="true">
+<path class="arrow-head" d="M7 12l5-5 5 5"/>
+<path class="arrow-trail" d="M7 18l5-5 5 5"/></svg></a></div>
+</section>
+<section class="benchmark-panel benchmark-section" id="vue-plot" aria-labelledby="vue-plot-title">
+<div class="chapter-content">
+<div class="wrap">
+<header class="benchmark-heading">
+<p class="eyebrow">03 / Plot understanding</p>
+<h2 id="vue-plot-title">VUE-Plot</h2>
+<p class="benchmark-tagline">Understand the people and the story.</p>
+</header>
+<div class="benchmark-layout">
+<div class="benchmark-copy">
+<p class="benchmark-description">Two complementary tracks: character grounding and narrative reasoning.</p>
+<dl class="protocol">
+<div><dt>Character</dt><dd>Localize speakers and transcribe speech. Temporal / spatial alignment and word error.</dd></div>
+<div><dt>Reasoning</dt><dd>Answer accuracy across narrative, perception, filming / editing, social context and audio.</dd></div>
+</dl>
+<p class="compact-evaluation">Character: temporal / spatial IoU and WER. Reasoning: answer accuracy.</p>
+<p class="creation-use"><b>For creation</b> Character-centered edits, dialogue and story understanding.</p>
+</div>
+<!-- statistics:vue-plot -->
+<div class="benchmark-visual complete-statistics">
+<div class="track-stats"><div><h4>Character</h4><dl class="dataset-stats">
+<div><dt>Videos</dt><dd>546</dd></div>
+<div><dt>Speech segments</dt><dd>13,554</dd></div>
+<div><dt>Bounding boxes</dt><dd>33,083</dd></div>
+</dl></div><div><h4>Reasoning</h4><dl class="dataset-stats">
+<div><dt>Videos</dt><dd>137</dd></div>
+<div><dt>Questions</dt><dd>1,214</dd></div>
+<div><dt>Task types</dt><dd>5</dd></div>
+</dl></div></div>
+<div class="stat-tabs" role="tablist" aria-label="VUE-PLOT statistics views" data-stat-tabs>
+<button type="button" role="tab" id="vue-plot-scale-tab" aria-controls="vue-plot-scale-view" aria-selected="true" tabindex="0">Dataset scale</button>
+<button type="button" role="tab" id="vue-plot-mix-tab" aria-controls="vue-plot-mix-view" aria-selected="false" tabindex="-1">Annotation mix</button>
+</div>
+<div id="vue-plot-scale-view" class="stat-view" role="tabpanel" aria-labelledby="vue-plot-scale-tab"><figure class="scale-chart" aria-labelledby="vue-plot-scale-title">
+<div class="chart-heading"><h4 id="vue-plot-scale-title">Duration &amp; dataset scale</h4><span>Duration in seconds</span></div>
+<table class="scale-matrix"><caption class="visually-hidden">VUE-PLOT complete dataset statistics by duration in seconds</caption>
+<thead><tr class="track-heading"><th rowspan="2" scope="col">Duration</th><th colspan="3" scope="colgroup">Character</th><th colspan="2" scope="colgroup">Reasoning</th></tr><tr><th scope="col">Videos</th><th scope="col">Segments</th><th scope="col">Boxes</th><th scope="col">Videos</th><th scope="col">Questions</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span>&lt; 90</span></th><td data-metric="character_videos" data-value="34" class="video-cell"><b>34</b><div class="matrix-track" aria-hidden="true"><i style="width:13.709677%"></i></div></td><td data-metric="segments" data-value="547"><b>547</b></td><td data-metric="boxes" data-value="1276"><b>1,276</b></td><td data-metric="reasoning_videos" data-value="7" class="video-cell"><b>7</b><div class="matrix-track reasoning-count" aria-hidden="true"><i style="width:2.822581%"></i></div></td><td data-metric="questions" data-value="65"><b>65</b></td></tr>
+<tr><th scope="row"><span>90–150</span></th><td data-metric="character_videos" data-value="248" class="video-cell"><b>248</b><div class="matrix-track" aria-hidden="true"><i style="width:100.000000%"></i></div></td><td data-metric="segments" data-value="5630"><b>5,630</b></td><td data-metric="boxes" data-value="13422"><b>13,422</b></td><td data-metric="reasoning_videos" data-value="56" class="video-cell"><b>56</b><div class="matrix-track reasoning-count" aria-hidden="true"><i style="width:22.580645%"></i></div></td><td data-metric="questions" data-value="521"><b>521</b></td></tr>
+<tr><th scope="row"><span>150–210</span></th><td data-metric="character_videos" data-value="235" class="video-cell"><b>235</b><div class="matrix-track" aria-hidden="true"><i style="width:94.758065%"></i></div></td><td data-metric="segments" data-value="6517"><b>6,517</b></td><td data-metric="boxes" data-value="15944"><b>15,944</b></td><td data-metric="reasoning_videos" data-value="58" class="video-cell"><b>58</b><div class="matrix-track reasoning-count" aria-hidden="true"><i style="width:23.387097%"></i></div></td><td data-metric="questions" data-value="488"><b>488</b></td></tr>
+<tr><th scope="row"><span>&gt; 210</span></th><td data-metric="character_videos" data-value="29" class="video-cell"><b>29</b><div class="matrix-track" aria-hidden="true"><i style="width:11.693548%"></i></div></td><td data-metric="segments" data-value="860"><b>860</b></td><td data-metric="boxes" data-value="2441"><b>2,441</b></td><td data-metric="reasoning_videos" data-value="16" class="video-cell"><b>16</b><div class="matrix-track reasoning-count" aria-hidden="true"><i style="width:6.451613%"></i></div></td><td data-metric="questions" data-value="140"><b>140</b></td></tr>
+</tbody><tfoot><tr><th scope="row">Total</th><td data-metric="character_videos" data-value="546"><b>546</b></td><td data-metric="segments" data-value="13554"><b>13,554</b></td><td data-metric="boxes" data-value="33083"><b>33,083</b></td><td data-metric="reasoning_videos" data-value="137"><b>137</b></td><td data-metric="questions" data-value="1214"><b>1,214</b></td></tr></tfoot></table>
+<figcaption>Bars share a video-count scale. Character: <b>22.45 hours</b> · Reasoning: <b>6.11 hours</b>. Tracks remain separate.</figcaption>
+</figure></div>
+<div id="vue-plot-mix-view" class="stat-view" role="tabpanel" aria-labelledby="vue-plot-mix-tab" hidden><div class="distribution-grid plot-mixes">
+<div class="stat-tabs mix-tabs" role="tablist" aria-label="Plot annotation distributions" data-stat-tabs><button type="button" role="tab" id="vue-plot-speech-tab" aria-controls="vue-plot-speech-view" aria-selected="true" tabindex="0">Speech</button><button type="button" role="tab" id="vue-plot-area-tab" aria-controls="vue-plot-area-view" aria-selected="false" tabindex="-1">Box area</button><button type="button" role="tab" id="vue-plot-tasks-tab" aria-controls="vue-plot-tasks-view" aria-selected="false" tabindex="-1">Tasks</button></div><div id="vue-plot-speech-view" role="tabpanel" aria-labelledby="vue-plot-speech-tab"><figure class="mix-chart" role="img" aria-labelledby="vue-plot-speech-title vue-plot-speech-caption" data-distribution="speech">
+<div class="chart-heading"><h4 id="vue-plot-speech-title">Speech duration</h4><span>Character track</span></div>
+<div class="mix-strip" aria-hidden="true"><i style="width:55.8%;background:#627F96"></i><i style="width:30.8%;background:#A97892"></i><i style="width:8.1%;background:#8CA99B"></i><i style="width:5.2%;background:#AD9B6F"></i></div>
+<dl class="mix-legend"><div data-value="55.8" style="--swatch:#627F96"><dt><span>&lt; 2 seconds</span></dt><dd>55.8%</dd></div><div data-value="30.8" style="--swatch:#A97892"><dt><span>2–4 seconds</span></dt><dd>30.8%</dd></div><div data-value="8.1" style="--swatch:#8CA99B"><dt><span>4–6 seconds</span></dt><dd>8.1%</dd></div><div data-value="5.2" style="--swatch:#AD9B6F"><dt><span>&gt; 6 seconds</span></dt><dd>5.2%</dd></div></dl>
+<figcaption id="vue-plot-speech-caption">Published proportions · Figure 6 · rounded values total 99.9%<span class="visually-hidden"> &lt; 2 seconds: 55.8%. 2–4 seconds: 30.8%. 4–6 seconds: 8.1%. &gt; 6 seconds: 5.2%.</span></figcaption>
+</figure></div><div id="vue-plot-area-view" role="tabpanel" aria-labelledby="vue-plot-area-tab" hidden><figure class="mix-chart" role="img" aria-labelledby="vue-plot-area-title vue-plot-area-caption" data-distribution="area">
+<div class="chart-heading"><h4 id="vue-plot-area-title">Bounding-box area</h4><span>Character track</span></div>
+<div class="mix-strip" aria-hidden="true"><i style="width:51.1%;background:#627F96"></i><i style="width:41.3%;background:#A97892"></i><i style="width:7.6%;background:#8CA99B"></i></div>
+<dl class="mix-legend"><div data-value="51.1" style="--swatch:#627F96"><dt><span>Small (&lt; 5% of frame)</span></dt><dd>51.1%</dd></div><div data-value="41.3" style="--swatch:#A97892"><dt><span>Medium (5–20% of frame)</span></dt><dd>41.3%</dd></div><div data-value="7.6" style="--swatch:#8CA99B"><dt><span>Large (&gt; 20% of frame)</span></dt><dd>7.6%</dd></div></dl>
+<figcaption id="vue-plot-area-caption">Published proportions · Figure 6 · area relative to the video frame<span class="visually-hidden"> Small (&lt; 5% of frame): 51.1%. Medium (5–20% of frame): 41.3%. Large (&gt; 20% of frame): 7.6%.</span></figcaption>
+</figure></div><div id="vue-plot-tasks-view" role="tabpanel" aria-labelledby="vue-plot-tasks-tab" hidden><figure class="mix-chart" role="img" aria-labelledby="vue-plot-tasks-title vue-plot-tasks-caption" data-distribution="tasks">
+<div class="chart-heading"><h4 id="vue-plot-tasks-title">Reasoning task types</h4><span>Reasoning track</span></div>
+<div class="mix-strip" aria-hidden="true"><i style="width:26.1%;background:#627F96"></i><i style="width:21.6%;background:#A97892"></i><i style="width:19.8%;background:#8CA99B"></i><i style="width:19.1%;background:#AD9B6F"></i><i style="width:13.4%;background:#8297A6"></i></div>
+<dl class="mix-legend"><div data-value="26.1" style="--swatch:#627F96"><dt><span>Knowledge</span><small>Social cognition and knowledge integration</small></dt><dd>26.1%</dd></div><div data-value="21.6" style="--swatch:#A97892"><dt><span>Audio</span><small>Speech, audio and sound-effect reasoning</small></dt><dd>21.6%</dd></div><div data-value="19.8" style="--swatch:#8CA99B"><dt><span>Perception</span><small>Perception and understanding</small></dt><dd>19.8%</dd></div><div data-value="19.1" style="--swatch:#AD9B6F"><dt><span>Narrative</span><small>Narrative and structural understanding</small></dt><dd>19.1%</dd></div><div data-value="13.4" style="--swatch:#8297A6"><dt><span>Filming</span><small>Professional filming and editing techniques</small></dt><dd>13.4%</dd></div></dl>
+<figcaption id="vue-plot-tasks-caption">Published proportions · Figure 6<span class="visually-hidden"> Knowledge (Social cognition and knowledge integration): 26.1%. Audio (Speech, audio and sound-effect reasoning): 21.6%. Perception (Perception and understanding): 19.8%. Narrative (Narrative and structural understanding): 19.1%. Filming (Professional filming and editing techniques): 13.4%.</span></figcaption>
+</figure></div></div></div>
+</div>
+<!-- /statistics:vue-plot -->
+</div>
+<p class="source-note"><span>Published dataset statistics</span><a href="https://arxiv.org/abs/2511.19529">Vidi 2.5 report · §3.3 ↗</a></p>
+</div>
+</div>
+<div class="benchmark-edge"><a class="open-next chapter-link" href="#vue-vp" aria-label="Continue to VUE-VP"><svg class="next-shape" viewBox="0 0 152 28" aria-hidden="true">
+<path d="M0 28V24C20 24 30 24 40 15C48 5 56 0 76 0C96 0 104 5 112 15C122 24 132 24 152 24V28Z"/>
+<path class="tab-rim" d="M0 24C20 24 30 24 40 15C48 5 56 0 76 0C96 0 104 5 112 15C122 24 132 24 152 24"/></svg><svg class="next-arrow" viewBox="0 0 24 24" aria-hidden="true">
+<path class="arrow-head" d="M7 12l5-5 5 5"/>
+<path class="arrow-trail" d="M7 18l5-5 5 5"/></svg></a></div>
+</section>
+<section class="benchmark-panel benchmark-section" id="vue-vp" aria-labelledby="vue-vp-title">
+<div class="chapter-content">
+<div class="wrap">
+<header class="benchmark-heading">
+<p class="eyebrow">04 / Video parsing</p>
+<h2 id="vue-vp-title">VUE-VP</h2>
+<p class="benchmark-tagline">Recover the structure behind the video.</p>
+</header>
+<div class="benchmark-layout">
+<div class="benchmark-copy">
+<p class="benchmark-description">Entity tracklets, person identities, shot boundaries and speaker-attributed transcription, evaluated on their respective task splits.</p>
+<dl class="protocol">
+<div><dt>Input</dt><dd>Video and, for speech tasks, audio.</dd></div>
+<div><dt>Output</dt><dd>Entity tracks, identities, transitions and speaker-linked transcripts.</dd></div>
+</dl>
+<p class="creation-use"><b>For creation</b> Follow people across cuts, find editing boundaries and select a speaker’s reply.</p>
+</div>
+<div class="benchmark-visual">
+<figure class="vp-visual" role="img" aria-labelledby="vp-chart-title vp-chart-caption">
+<div class="chart-heading">
+<h4 id="vp-chart-title">Layers of video evidence</h4>
+<span>Task illustration</span></div>
+<svg viewBox="0 0 520 218" aria-hidden="true"><defs>
+<pattern id="vp-grid" width="44" height="164" patternUnits="userSpaceOnUse">
+<path d="M0 0v164" stroke="#d6dfe7" stroke-dasharray="2 6"/></pattern></defs><rect x="122" y="28" width="370" height="162" fill="url(#vp-grid)"/><g class="lane-label"><text x="0" y="56">Entities</text><text x="0" y="100">Identity</text><text x="0" y="144">Speech</text><text x="0" y="186">Shots</text></g><g class="lane-base"><rect x="122" y="36" width="370" height="26" rx="6"/><rect x="122" y="80" width="370" height="26" rx="6"/><rect x="122" y="124" width="370" height="26" rx="6"/><rect x="122" y="168" width="370" height="26" rx="6"/></g><g class="entity-span"><rect x="133" y="36" width="97" height="26" rx="5"/><rect x="332" y="36" width="114" height="26" rx="5"/></g>
+<path class="identity-link" d="M182 64v29h207V64"/><g class="identity-span"><rect x="133" y="80" width="97" height="26" rx="5"/><rect x="332" y="80" width="114" height="26" rx="5"/></g><g class="vp-text"><text x="151" y="98">Person A</text><text x="350" y="98">Person A</text></g><rect class="speech-span" x="228" y="124" width="110" height="26" rx="5"/><text class="speech-text" x="241" y="142">Person A speaks</text>
+<path class="shot-cuts" d="M250 167v28M373 167v28"/><g class="axis-label"><text x="122" y="213">Start</text><text x="466" y="213">End</text></g></svg><figcaption id="vp-chart-caption">Visibility and speech may occur at different times. Identities link evidence across cuts.</figcaption></figure>
+<div class="evaluation-grid" aria-label="VUE-VP evaluation dimensions">
+<div>
+<h4>Entity localization</h4>
+<strong>Tracklet F1</strong>
+<p>All-category, face and body.</p>
+</div>
+<div>
+<h4>Identity consistency</h4>
+<strong>Person HOTA</strong>
+<p>Detection + identity association.</p>
+</div>
+<div>
+<h4>Shot boundaries</h4>
+<strong>Boundary F1</strong>
+<p>Error &lt; 0.125s (hard) / &lt; 0.2s (soft).</p>
+</div>
+<div>
+<h4>Attributed speech</h4>
+<strong>cpWER ↓</strong>
+<p>Per-video; word-only WER also reported.</p>
+</div>
+</div>
+</div>
+</div>
+<p class="source-note"><a href="https://arxiv.org/abs/2612.21337" data-report="latest">Vidi3 technical report ↗</a><a href="assets/benchmarks/vue-vp-annotated-example.png" target="_blank" rel="noopener">Human-annotated example · Figure 5 ↗</a></p>
+</div>
+</div>
+</section>
+</main>
+
+<script src="assets/benchmarks.js?v=1797310303038856280"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* Vidi site — shared design system.
+   Cool-white product palette with a magenta accent; Geist + Geist Mono.
+   Token NAMES are kept stable so both pages re-theme from here. */
+:root{
+  --paper:#F3F6F9; --paper-hi:#FFFFFF; --paper-lo:#E9EFF4; --paper-deep:#D6DFE7;
+  --ink:#0E1A25; --ink-2:#3F5669; --ink-3:#6E8497;
+  --sage:#9DB2C4; --sage-pale:#D6DFE7;        /* neutral chrome (shot strips, bars) */
+  --ochre:#E3136F; --ochre-pale:#FBD7E6;      /* the accent */
+  --rust:#B00034;                             /* errors, honest misses */
+  --band:#101C27;                             /* dark section ground */
+  --rule:#D6DFE7;
+  --serif:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --sc:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --gutter:clamp(16px,4vw,56px);
+  --measure:66ch;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:clamp(16px,1vw,17px); line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img,video,canvas,svg{display:block; max-width:100%}
+a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1px; text-decoration-color:var(--paper-deep)}
+a:hover{text-decoration-color:var(--ochre)}
+:focus-visible{outline:2px solid var(--ochre); outline-offset:3px; border-radius:3px}
+
+h1,h2,h3{font-weight:600; line-height:1.04; letter-spacing:-.03em; margin:0 0 .4em}
+h1{font-size:clamp(2.6rem,6.4vw,5.4rem); font-weight:700}
+h2{font-size:clamp(1.9rem,4vw,3.4rem)}
+h3{font-size:clamp(1.1rem,1.5vw,1.3rem); font-weight:600; letter-spacing:-.015em}
+p{margin:0 0 1em; max-width:var(--measure)}
+.lede{font-size:clamp(1.05rem,1.35vw,1.2rem); color:var(--steel,var(--ink-2)); max-width:56ch}
+.sc{font-family:var(--sc); font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3)}
+.mono{font-family:var(--mono); font-size:.86em; font-variant-numeric:tabular-nums}
+.tc{font-family:var(--mono); font-variant-numeric:tabular-nums; color:var(--ink-2); font-size:.9em}
+em.term{font-style:normal; color:var(--ochre)}
+
+.wrap{max-width:1240px; margin:0 auto; padding-inline:var(--gutter)}
+.wrap-narrow{max-width:760px; margin:0 auto; padding-inline:var(--gutter)}
+.rule{border:0; border-top:1px solid var(--rule); margin:0}
+.section{padding-block:clamp(56px,8vw,128px)}
+.section+.section{border-top:1px solid var(--rule)}
+.grid{display:grid; gap:clamp(20px,3vw,44px)}
+.dark{background:var(--band); color:#E7EDF2; --ink:#E7EDF2; --ink-2:#9FB3C3; --ink-3:#7D93A6;
+  --paper:var(--band); --paper-hi:#16242F; --paper-lo:#1B2B38; --paper-deep:#27394A; --rule:#27394A}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--paper) 86%,transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--rule)}
+.nav-in{display:flex; align-items:center; gap:clamp(10px,1.6vw,26px); min-height:56px}
+.brand{font-weight:700; font-size:1.06rem; letter-spacing:-.03em; text-decoration:none}
+.brand span{color:var(--ochre)}
+.nav a.link{font-size:.9rem; text-decoration:none; color:var(--ink-2)}
+.nav a.link:hover,.nav a.link[aria-current]{color:var(--ink)}
+.nav .spacer{margin-left:auto}
+
+/* buttons */
+.btn{display:inline-flex; align-items:center; gap:.5em; font-family:var(--serif); font-weight:500;
+  font-size:.9rem; letter-spacing:-.01em; padding:.56em 1.05em; border:1px solid var(--ink);
+  border-radius:6px; background:transparent; color:var(--ink); cursor:pointer; text-decoration:none;
+  transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--ink); color:var(--paper-hi)}
+.btn-primary{background:var(--ink); color:#fff; border-color:var(--ink)}
+.btn-primary:hover{background:var(--ochre); border-color:var(--ochre)}
+.btn-quiet{border-color:var(--paper-deep); color:var(--ink-2); background:var(--paper-hi)}
+.btn-quiet:hover{background:var(--paper-lo); color:var(--ink); border-color:var(--ink-3)}
+.btn[aria-pressed="true"],.btn[aria-selected="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+
+/* video frame */
+.stage{position:relative; background:#0A1219; border:1px solid var(--rule); border-radius:8px; overflow:hidden}
+.stage video{width:100%; height:100%; object-fit:contain; background:#0A1219}
+.stage canvas.ovl{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.stage figcaption{font-family:var(--sc); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3)}
+
+/* transport */
+.scrub{width:100%; accent-color:var(--ochre); height:26px}
+.shotstrip{display:flex; width:100%; gap:2px; height:10px}
+.shotstrip button{flex:1 1 auto; min-width:3px; border:0; padding:0; height:100%;
+  background:var(--sage-pale); cursor:pointer; border-radius:1px}
+.shotstrip button[aria-current="true"]{background:var(--ochre)}
+.shotstrip button:hover{background:var(--sage)}
+
+/* panels, lists, tables */
+.panel{border:1px solid var(--rule); border-radius:10px; background:var(--paper-hi); padding:clamp(14px,2vw,22px)}
+.stack{display:flex; flex-direction:column; gap:14px}
+.row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+table{border-collapse:collapse; width:100%; font-size:.94rem}
+th{font-family:var(--sc); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; text-align:left;
+  color:var(--ink-3); border-bottom:1px solid var(--rule); padding:.6em .7em .5em}
+td{border-bottom:1px solid var(--paper-deep); padding:.62em .7em; vertical-align:top}
+tr:last-child td{border-bottom:0}
+.badge{font-family:var(--sc); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
+  padding:.22em .5em; border:1px solid var(--rule); border-radius:4px; color:var(--ink-2); white-space:nowrap}
+.note{font-size:.86rem; color:var(--ink-3); max-width:62ch}
+.note-rule{border-left:2px solid var(--ochre); padding-left:.9em}
+
+/* entity type colours (parsing) */
+.t-character{--c:#E3136F} .t-attachment{--c:#C77900} .t-thing{--c:#1F8A70}
+.t-thing_group{--c:#3E6CA8} .t-background{--c:#6E8497} .t-text{--c:#7A4EA8}
+.swatch{display:inline-block; width:.7em; height:.7em; background:var(--c,var(--ochre)); border-radius:2px}
+
+footer.site{border-top:1px solid var(--rule); padding-block:40px; color:var(--ink-3); font-size:.88rem}
+footer.site a{color:var(--ink-2)}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important}}
+@media (max-width:640px){ .nav-in{flex-wrap:wrap; padding-block:8px} .section{padding-block:44px} }

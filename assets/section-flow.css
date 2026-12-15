@@ -1,0 +1,127 @@
+/* The original section layouts, with a quiet rail and one shared preview style. */
+.chapter-rail{position:fixed; z-index:40; left:clamp(12px,1.4vw,22px);
+  top:calc(var(--navh) + (100svh - var(--navh)) / 2); transform:translateY(-50%);
+  display:flex; flex-direction:column; gap:4px; padding:8px 1px;
+  --rail-idle:rgba(83,112,135,.65); --rail-active:rgba(63,86,105,.85);
+  --rail-track:rgba(83,112,135,.24); --rail-step:40px}
+.chapter-rail::before{content:""; position:absolute; left:50%; top:26px; bottom:26px;
+  width:1px; background:repeating-linear-gradient(to bottom,transparent 0 3px,
+    var(--rail-track) 3px calc(var(--rail-step) - 3px),
+    transparent calc(var(--rail-step) - 3px) var(--rail-step))}
+.chapter-rail a{position:relative; display:grid; place-items:center; width:20px; height:36px;
+  border-radius:999px; font-family:var(--mono); font-size:0; color:var(--rail-idle);
+  text-decoration:none; transition:color .18s}
+.chapter-rail a span{display:block; width:4px; height:4px; border-radius:999px;
+  border:1px solid currentColor; transition:height .18s,width .18s}
+.chapter-rail a[aria-current]{color:var(--rail-active)}
+.chapter-rail a[aria-current] span{width:3px; height:12px; background:currentColor}
+.chapter-rail a::before{content:""; position:absolute; inset:-4px -12px}
+.chapter-rail a:hover{color:var(--rail-active)}
+.chapter-rail a:focus-visible{outline:1px solid var(--rail-active); outline-offset:1px}
+.chapter-rail a::after{content:attr(data-title); position:absolute; left:calc(100% + 14px);
+  top:50%; transform:translateY(-50%) translateX(-4px); padding:7px 12px;
+  border:1px solid rgba(214,223,231,.6); border-radius:8px; background:rgba(243,246,249,.96);
+  color:var(--ink-2); font-family:var(--serif);
+  font-size:11px; white-space:nowrap; opacity:0; pointer-events:none;
+  transition:opacity .18s,transform .18s}
+.chapter-rail a:hover::after,.chapter-rail a:focus-visible::after{opacity:1;
+  transform:translateY(-50%) translateX(0)}
+
+/* Clone the first preview's markup and CSS, including its dark stage color. */
+main > .section{position:relative; display:flex; flex-direction:column; padding:0;
+  height:calc(100svh - var(--navh)); min-height:0; border:0;
+  border-radius:24px 24px 0 0; box-shadow:0 -1px 0 rgba(14,26,37,.08),0 -12px 36px rgba(14,26,37,.045)}
+.chapter-edge{flex:none}
+#six{height:calc(100svh - var(--navh) - var(--next-peek))}
+#six .chapter-content{display:flex; padding-block:clamp(16px,2.2svh,28px); padding-bottom:44px; overflow:hidden}
+#six .chapter-content > .wrap{display:flex; flex-direction:column; width:100%; height:100%; min-height:0}
+#six .cap-header{flex:none}
+#six .cap-header h2{font-size:clamp(30px,3vw,42px); margin:0; line-height:1.08}
+#six .cap-header .lede{margin:8px 0 0; font-size:14px; line-height:1.45}
+#six .six-grid{flex:1; min-height:0; grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr)); gap:12px; margin:clamp(10px,1.5svh,18px) 0;
+  border:0; border-radius:0; overflow:visible; background:none}
+#six .six-grid button{display:grid; grid-template-columns:22px minmax(0,1fr) 16px;
+  grid-template-rows:auto auto; align-content:center; align-items:center; gap:8px 10px;
+  min-height:0; padding:clamp(14px,1.2vw,20px); border:1px solid var(--rule);
+  border-radius:14px; background:var(--paper-hi); transition:border-color .18s,box-shadow .18s}
+#six .six-grid button:hover{border-color:rgba(227,19,111,.25); box-shadow:0 4px 16px rgba(14,26,37,.045)}
+#six .cap-icon{width:22px; height:22px; fill:none; stroke:var(--ink-2); stroke-width:1.4;
+  stroke-linecap:round; stroke-linejoin:round}
+#six .cap-title{min-width:0; margin:0; font-size:clamp(14px,1.1vw,17px); line-height:1.25;
+  letter-spacing:-.02em; overflow-wrap:anywhere}
+#six .cap-go{width:16px; height:16px; fill:none; stroke:var(--ink-3); stroke-width:1.4;
+  stroke-linecap:round; stroke-linejoin:round; opacity:.6}
+#six .cap-desc{grid-column:2/-1; margin:0; max-width:none; font-size:clamp(12px,.95vw,14px); line-height:1.45}
+#six .cap-short{display:none}
+#six button:hover .cap-icon,#six button:hover .cap-go{stroke:var(--ochre)}
+.cap-footer{position:relative; flex:none; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; min-height:44px; color:var(--ink-3); font-size:12px}
+.cap-about summary{display:flex; align-items:center; gap:7px; min-height:44px; padding:8px 4px;
+  list-style:none; cursor:pointer; border-radius:6px; font-size:12px}
+.cap-about summary::-webkit-details-marker{display:none}
+.cap-about summary:hover,.cap-about[open] summary{color:var(--ink-2)}
+.cap-about summary svg{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round}
+.cap-about .note{position:absolute; z-index:5; right:0; bottom:calc(100% + 8px); width:min(600px,100%);
+  max-height:min(260px,36svh); overflow:auto; margin:0; padding:16px; border:1px solid var(--rule);
+  border-radius:12px; background:var(--paper-hi); box-shadow:0 8px 28px rgba(14,26,37,.1);
+  font-size:12px; line-height:1.5; color:var(--ink-2)}
+.chapter-content{flex:1; min-height:0; overflow:auto; padding-block:clamp(20px,3svh,40px)}
+.chapter-content h2{font-size:clamp(28px,3.2vw,46px); margin-bottom:16px}
+.chapter-content .lede{font-size:clamp(14px,1.1vw,17px); line-height:1.5; max-width:78ch}
+.chapter-content .six-grid{margin-top:20px}
+.chapter-content .six-grid button{padding:16px}
+.chapter-content .six-grid p{font-size:.84rem; line-height:1.45}
+.chapter-content .honest{margin-top:16px; padding-top:12px}
+.chapter-content .honest p{font-size:.8rem}
+.film .fp{margin-top:20px}
+.film .fp-in{max-width:min(960px,calc(36svh * 16 / 9 + 2 * var(--gutter))); padding:12px var(--gutter)}
+.film .fp-cap{margin-top:10px; font-size:.66rem}
+.film .fp-script{margin-top:18px; padding-top:12px}
+.film .fp-foot{margin-top:18px; font-size:.8rem}
+.chapter-content .dev-grid{margin-top:20px; gap:28px}
+.chapter-content .bench{margin-top:20px; font-size:.85rem}
+/* Keep pause/play label changes from shifting the following section. */
+.reel.step .stepnav{flex-wrap:wrap}
+.stepnav #play{flex:0 0 132px; white-space:nowrap}
+
+@media (max-width:1279px){main{margin-left:28px}}
+@media (min-width:1280px){
+  .chapter-rail.rail-dark{--rail-idle:rgba(231,237,242,.65); --rail-active:rgba(231,237,242,.85);
+    --rail-track:rgba(231,237,242,.24)}
+}
+@media (max-width:600px){
+  main{margin-left:28px}
+  .chapter-rail{left:4px; padding:6px 1px; gap:2px; --rail-step:36px}
+  .chapter-rail::before{left:50%; top:23px; bottom:23px}
+  .chapter-rail a{height:34px}
+  .chapter-rail a::before{content:""; position:absolute; inset:-5px -10px}
+  .chapter-rail a::after{left:calc(100% + 12px)}
+  .open .pos{font-size:clamp(.8rem,4.1vw,1.1rem)}
+  .chapter-content{padding-block:20px}
+  #six .cap-header h2{font-size:26px}
+  #six .cap-header .lede{font-size:13px}
+  #six .six-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:8px}
+  #six .six-grid button{grid-template-columns:18px minmax(0,1fr) 10px; grid-template-rows:auto;
+    padding:10px; gap:7px}
+  #six .six-grid button:last-child{grid-column:1/-1}
+  #six .cap-icon{width:18px;height:18px}
+  #six .cap-title{font-size:12.5px}
+  #six .cap-go{width:10px;height:10px}
+  #six .cap-desc,.cap-hint{display:none}
+  .cap-footer{justify-content:flex-end}
+}
+@media (max-height:640px){
+  #six .chapter-content{padding-top:16px; padding-bottom:44px}
+  #six .cap-header h2{font-size:24px}
+  #six .cap-header .lede{font-size:12px; margin-top:6px}
+  #six .six-grid{margin-block:10px;gap:8px}
+  #six .six-grid button{grid-template-rows:auto; padding:8px; gap:6px}
+  #six .cap-desc,#six .cap-long{display:none}
+  #six .cap-short{display:inline}
+  #six .cap-title{font-size:12px}
+  #six .cap-icon{width:18px;height:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .chapter-rail a,.chapter-rail a span,.chapter-rail a::after,#six .six-grid button{transition:none}
+}

@@ -1,509 +1,371 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="DESCRIPTION META TAG">
-  <meta property="og:title" content="Vidi2.5: Large Multimodal Models for Video Understanding and Creation"/>
-  <meta property="og:description" content="Toward Next-generation Intelligent Video Creation"/>
-  <meta property="og:url" content="https://bytedance.github.io/vidi-website/"/>
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/image/teaser2_5.png" />
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="530"/>
-
-
-  <meta name="twitter:title" content="Vidi2.5: Large Multimodal Models for Video Understanding and Creation">
-  <meta name="twitter:description" content="Toward Next-generation Intelligent Video Creation">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/image/teaser2_5.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-
-  <title>Vidi2.5: Large Multimodal Models for Video Understanding and Creation</title>
-  <link rel="icon" type="image/x-icon" href="static/images/logo_search.png">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-  rel="stylesheet">
-
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidi — video understanding</title>
+<meta name="description" content="Vidi is ByteDance's video-understanding model: name a thing and get its box in every frame, ask in words and get ranked timecodes, find every cut, chapter a film, track every entity through the edit, answer questions with the seconds the answer came from, and follow who said what, pick out the moments worth revisiting, and turn the soundtrack into notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1797310303038856280">
+<link rel="stylesheet" href="assets/homepage.css?v=1797310303038856280">
+<link rel="stylesheet" href="assets/section-flow.css?v=1797310303038856280">
 </head>
-<style>
-  h3 {text-align: center;}
-  </style>
 <body>
 
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">Vid<span>i</span></a>
+    <a class="link" href="index.html" aria-current="page">Overview</a>
+    <a class="link" href="benchmarks.html">Benchmarks</a>
+    <a class="link" href="https://arxiv.org/abs/2612.21337" data-report="latest">Report</a>
+    <a class="link" href="https://github.com/bytedance/vidi">Code</a>
+    <span class="spacer"></span>
+    <a class="btn btn-quiet" href="https://vidi.byteintl.com/">Live demo</a>
+  </div>
+</nav>
 
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Vidi2.5: Large Multimodal Models for Video Understanding and Creation</h1>
-            <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
-              <span class="author-block">
-                <!-- href="https://bytedance.github.io/vidi-website/" -->
-                <a target="_blank">Intelligent Editing Team</a></span>
-                <!-- <span class="author-block">
-                  <a href="SECOND AUTHOR PERSONAL LINK" target="_blank">Second Author</a><sup>*</sup>,</span>
-                  <span class="author-block">
-                    <a href="THIRD AUTHOR PERSONAL LINK" target="_blank">Third Author</a>
-                  </span> -->
-                  </div>
+<nav class="chapter-rail" aria-label="Homepage sections">
+  <a class="chapter-link" href="#top" aria-current="location" aria-label="Overview" data-title="Overview"><span>01</span></a>
+  <a class="chapter-link" href="#reel" aria-label="Walkthrough" data-title="Walkthrough"><span>02</span></a>
+  <a class="chapter-link" href="#six" aria-label="Capabilities" data-title="Capabilities"><span>03</span></a>
+  <a class="chapter-link" href="#history" aria-label="Story" data-title="Story"><span>04</span></a>
+  <a class="chapter-link" href="#output" aria-label="Outputs" data-title="Outputs"><span>05</span></a>
+  <a class="chapter-link" href="#benchmarks" aria-label="Research" data-title="Research"><span>06</span></a>
+  <a class="chapter-link" href="#run" aria-label="Try Vidi" data-title="Try Vidi"><span>07</span></a>
+</nav>
 
-                  <div class="is-size-5 publication-authors">
-                    <span class="author-block">Intelligent Creation <br>ByteDance Inc.</span>
-                    <span class="eql-cntrb"><small><br>San Jose/Seattle, US</small></span>
-                  </div>
+<main>
 
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- Arxiv PDF link -->
-                      <span class="link-block">
-                        <a href="https://arxiv.org/pdf/2511.19529" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Report</span>
-                      </a>
-                    </span>
+<!-- ─────────────────────────── opening ─────────────────────────── -->
+<header class="open" id="top">
+  <div class="wrap">
+    <h1 class="wordmark">Vidi <em>3</em></h1>
+    <p class="pos"><span>Fine-grained video understanding that</span> <span>answers in timestamps and boxes level.</span></p>
+    <p class="team">TikTok Intelligent Editing Team</p>
+    <div class="open-acts">
+      <a class="btn btn-primary" href="https://vidi.byteintl.com/">Open the demo</a>
+      <a class="btn btn-quiet" href="https://arxiv.org/abs/2612.21337" data-report="latest">Research report</a>
+    </div>
+  </div>
+</header>
 
-                    <span class="link-block">
-                      <a href="https://arxiv.org/pdf/2504.15681" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Previous Version</span>
-                    </a>
-                  </span>
-
-                    <!-- Supplementary PDF link -->
-<!--                     <span class="link-block">
-                      <a href="static/pdfs/supplementary_material.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span> -->
-
-                  <!-- Github link -->
-                  <span class="link-block">
-                    <a href="https://github.com/bytedance/vidi" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-                <!-- ArXiv abstract Link -->
-                <span class="link-block">
-                  <a href="https://vidi.byteintl.com/" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fas fa-search"></i>
-                  </span>
-                  <span>Demo</span>
-                </a>
-              </span>
-            </div>
-          </div>
+<!-- ─────────────────────────── the reel ─────────────────────────── -->
+<section class="reel" id="reel" aria-label="Vidi's ten capabilities, run on sample clips">
+  <div class="reel-edge" data-preview="reel">
+    <a class="open-next chapter-link" href="#reel" aria-label="Explore Vidi's ten capabilities">
+      <svg class="next-shape" viewBox="0 0 152 28" aria-hidden="true">
+        <path d="M0 28V24C20 24 30 24 40 15C48 5 56 0 76 0C96 0 104 5 112 15C122 24 132 24 152 24V28Z"/>
+        <path class="tab-rim" d="M0 24C20 24 30 24 40 15C48 5 56 0 76 0C96 0 104 5 112 15C122 24 132 24 152 24"/>
+      </svg>
+      <svg class="next-arrow" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow-head" d="M7 12l5-5 5 5"/><path class="arrow-trail" d="M7 18l5-5 5 5"/></svg>
+    </a>
+  </div>
+  <div class="pin">
+    <div class="frame" id="frame">
+      <canvas id="ovl" aria-hidden="true"></canvas>
+      <p class="qline" id="qline" aria-hidden="true"></p>
+      <div class="readout">
+        <div class="readout-info" aria-hidden="true">
+        <span><span class="dot"></span><span id="ro-a">card.mp4</span></span>
+        <span id="ro-t">0:00.0</span>
+        <span id="ro-s"></span>
+        <span class="far" id="ro-c">AI-generated short film</span>
         </div>
+        <button class="sound-toggle" id="walkthrough-audio" type="button" aria-pressed="false" aria-label="Enable walkthrough audio" title="Enable walkthrough audio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-5 4H3v6h3l5 4Z"/><path class="sound-off" d="m16 9 5 6m0-6-5 6"/><path class="sound-on" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+          <span id="audio-label">Enable audio</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="copy">
+      <div class="heads" id="heads" aria-live="polite">
+        <div class="beat-h on" data-b="0"><h2><span class="n"><em>1 / 10</em> &nbsp;Video parsing</span>Everything in frame, typed and tracked through every cut.</h2></div>
+        <div class="beat-h" data-b="1"><h2><span class="n"><em>2 / 10</em> &nbsp;Spatio-temporal grounding</span>Name a thing. It is boxed wherever it appears.</h2></div>
+        <div class="beat-h" data-b="2"><h2><span class="n"><em>3 / 10</em> &nbsp;Temporal retrieval</span>Ask for a moment. Get it ranked, with start and end.</h2></div>
+        <div class="beat-h" data-b="3"><h2><span class="n"><em>4 / 10</em> &nbsp;Shot detection</span>Every cut in the edit, found to the frame.</h2></div>
+        <div class="beat-h" data-b="4"><h2><span class="n"><em>5 / 10</em> &nbsp;Chaptering</span>A whole film, divided the way it is built.</h2></div>
+        <div class="beat-h" data-b="5"><h2><span class="n"><em>6 / 10</em> &nbsp;Video QA</span>Answers that carry the seconds they came from.</h2></div>
+        <div class="beat-h" data-b="6"><h2><span class="n"><em>7 / 10</em> &nbsp;Multimodal temporal retrieval</span>Show it a picture. Get every moment that matches.</h2></div>
+        <div class="beat-h" data-b="7"><h2><span class="n"><em>8 / 10</em> &nbsp;Follow the conversation</span>Who said what, line by line.</h2></div>
+        <div class="beat-h" data-b="8"><h2><span class="n"><em>9 / 10</em> &nbsp;Discover the highlights</span>The moments worth watching twice.</h2></div>
+        <div class="beat-h" data-b="9"><h2><span class="n"><em>10 / 10</em> &nbsp;Parse audio information</span>The soundtrack, written up as notes.</h2></div>
+      </div>
+
+      <div class="side" id="sides">
+        <div class="beat-p on" data-b="0">
+          <p>One pass over <i>Card Four</i>, 108 seconds of a Thanksgiving dinner, returns 52 tracks: four characters, nine attachments bound to them, thirty-three things, five background regions and one handwritten line. No query, no tagging in advance.</p>
+          <p>Frank is #1, Jessica #2, the grandmother #3 and Tyler #4 in every shot they appear in — the IDs survive the cuts. The card Frank reads from is bound to him as #1002; once he hands it to Jessica on the porch, it is hers, #2002.</p>
+          <div class="count"><i></i>52 tracks · 2,588 frames · 13 shots</div>
+        </div>
+        <div class="beat-p" data-b="1">
+          <p>Now ask. Three plain-language queries against <i>Ghost in the Shard</i>; each comes back as a track with a label, a time span, and a box for every keyframe in between.</p>
+          <p>“The red muscle car” is found because it is a red muscle car — nothing was labelled for it.</p>
+          <div class="count"><i></i>3 queries · 470 keyed boxes</div>
+        </div>
+        <div class="beat-p" data-b="2">
+          <p>A noir now: 106 seconds of <i>One Pearl Short</i>. “Blue Lantern neon sign at night” returns three moments in rank order, each with a start, an end and a score.</p>
+          <p>Ask for something not in the video — “shootout in a dark alley” — and the list comes back empty rather than guessing.</p>
+          <div class="count"><i></i>3 moments returned · 1 query with no match</div>
+        </div>
+        <div class="beat-p" data-b="3">
+          <p>102 seconds of <i>The First Storm</i>, cut by cut: eleven shots, ten cuts — one of them a fade through black from night to dawn — from an 8-second close shot at the den to an 11.54-second sunrise.</p>
+          <p>Each shot comes back with its index, start, end and a one-line description of what is in it.</p>
+          <div class="count"><i></i>11 shots · 10 cuts</div>
+        </div>
+        <div class="beat-p" data-b="4">
+          <p>Chapters follow structure, not cuts. Four of them in <i>Open Wide</i>, 91 seconds at a dental clinic: the new receptionist, a printer and a post, the stampede, and Donna's 2009 box.</p>
+          <p>“Donna's 2009 Box” runs across three shots; “The Stampede” across two.</p>
+          <div class="count"><i></i>4 chapters · titles and summaries</div>
+        </div>
+        <div class="beat-p" data-b="5">
+          <p>A different film, and a question instead of a query. Vidi answers in a sentence and hands back the windows the answer rests on, so you can check it.</p>
+          <p id="vqa-a"></p>
+          <div class="count"><i></i>2 evidence windows</div>
+        </div>
+        <div class="beat-p" data-b="6">
+          <p>Some things are easier to show than to say. This question carries a product shot of frozen peas — made for this page, not taken from the film — and asks where that food appears in <i>The Thermostat War</i>.</p>
+          <p>Three intervals, with a gap where Maya hides the bag behind her back. What plays is the ground truth, marked at 1 fps.</p>
+          <div class="count"><i></i>3 intervals · ground truth <img class="mmref" src="assets/mmtr/thermostat-peas.jpg" alt="The reference image: a bag of frozen peas"><span class="mmlab">@image1</span></div>
+        </div>
+        <div class="beat-p" data-b="7">
+          <p>Back in <i>Open Wide</i>, this time for what is said. Nobody is named to the model in advance; it finds three voices and gives every line one of them, with a start and an end to the tenth of a second.</p>
+          <p>It labels voices, not people — Speaker 1, 2 and 3 — though Speaker 1 introduces herself in the opening line: “Hi, I'm Kayla.”</p>
+          <div class="count"><i></i><span id="dlg-count"></span></div>
+        </div>
+        <div class="beat-p" data-b="8">
+          <p>No question this time. Vidi picks the stretches of <i>Open Wide</i> worth going back to, titles each one, says why, and sums up the film:</p>
+          <p id="hl-sum"></p>
+          <div class="count"><i></i><span id="hl-count"></span></div>
+        </div>
+        <div class="beat-p" data-b="9">
+          <p><i>The Thermostat War</i> again, this time by ear. Vidi writes down who speaks and what they say, which sounds and music matter, then turns it into key points and a note on what each sound means.</p>
+          <p>These are notes, not a timeline: the answer carries no timestamps, so nothing here is pinned to the picture.</p>
+          <div class="count"><i></i><span id="au-count"></span></div>
+        </div>
+      </div>
+
+      <div class="drail" id="drail"></div>
+
+      <nav class="steps" id="steps" aria-label="Capabilities"></nav>
+
+      <div class="stepnav">
+        <button class="btn btn-quiet" type="button" id="prev">Back</button>
+        <button class="btn btn-quiet" type="button" id="next">Next</button>
+        <button class="btn btn-quiet" type="button" id="play">Play this beat</button>
+        <span class="of" id="of">1 of 10</span>
+      </div>
+      <p class="note reel-note" id="reel-led"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── the six ─────────────────────────── -->
+<section class="section six" id="six">
+  <div class="wrap">
+    <div class="cap-header">
+      <h2>Key capabilities.</h2>
+      <p class="lede">The same video goes in once. These come back.</p>
+    </div>
+    <div class="six-grid" id="six-grid"></div>
+    <div class="cap-footer">
+      <span class="cap-hint">Choose a capability to see it in action.</span>
+      <details class="cap-about">
+        <summary><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 9v5M10 6v.5"/></svg>About these examples</summary>
+        <p class="note note-rule">Every result on this page — boxes, cuts, chapters, scores, answers, dialogue, highlights, audio notes — was produced by Vidi on these films ahead of time and stored beside them, except the multimodal retrieval example, which shows its ground truth. This page reads those files; it does not call the model. To run the model on a video, use the <a href="https://vidi.byteintl.com/">live demo</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────── the family history (short film) ──────────────────
+     A 95-second film, rendered with Remotion (sources in ../film) and served
+     as assets/history-grid.mp4. The section is a player, nothing more: a band
+     holding the picture and a transport built from the site's own chrome, the
+     script printed underneath, and the honest note at the foot. -->
+<section class="section film" id="history" aria-labelledby="film-h">
+  <div class="wrap">
+    <h2 id="film-h">The Vidi family history.</h2>
+    <p class="lede">Five generations since April 2025, each one answering a little more of the same question. Ninety-five seconds, set on one sheet: the hour of footage is a rule divided into sixty, and every generation arrives as another row of the same grid.</p>
+    <nav class="report-library" aria-label="Earlier technical reports">
+      <p class="report-library-title">Earlier technical reports</p>
+      <div class="report-library-links">
+        <a class="report-card" href="https://arxiv.org/abs/2504.15681" data-report-family="vidi-1">
+          <span><strong>Vidi / Vidi 1.5</strong><small>arXiv 2504.15681</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
+        <a class="report-card" href="https://arxiv.org/abs/2511.19529" data-report-family="vidi-2">
+          <span><strong>Vidi 2 / Vidi 2.5</strong><small>arXiv 2511.19529</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <figure class="fp">
+    <div class="fp-in">
+      <div class="fp-stage">
+        <video id="fp-v" poster="assets/history-grid-poster.jpg" preload="metadata" muted playsinline
+               width="1920" height="1080"
+               aria-label="The Vidi family history — a short film. The script is printed below the player.">
+          <source src="assets/history-grid.mp4" type="video/mp4">
+          Your browser cannot play this video. The film&#39;s script is printed below.
+        </video>
+        <button class="fp-cover" id="fp-cover" type="button" aria-label="Play the film">
+          <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5 20 12 7 19.5z"/></svg></span>
+        </button>
+      </div>
+
+      <div class="fp-bar">
+        <button class="btn btn-quiet" type="button" id="fp-play">Play</button>
+        <input class="fp-seek" id="fp-seek" type="range" min="0" max="1000" value="0" step="1"
+               aria-label="Scrub through the film">
+        <span class="fp-t mono" id="fp-t">0:00&#8202;/&#8202;1:35</span>
+        <button class="btn btn-quiet" type="button" id="fp-sound">Turn sound on</button>
+      </div>
+
+      <figcaption class="fp-cap">An original score plays under the type. The film is written to read with the sound off too.</figcaption>
+    </div>
+  </figure>
+
+  <div class="wrap">
+    <details class="fp-script">
+      <summary>Read the film as text</summary>
+      <ol class="fp-lines">
+        <li><span class="tc">0:01</span><div>
+          <p>An hour of footage.</p>
+          <p>Somewhere inside it, the shot you meant.</p>
+          <p>Finding it was always the slow part.</p>
+        </div></li>
+        <li><span class="tc">0:15</span><div>
+          <h3>Vidi 1<span>April 2025</span></h3>
+          <p>Then something learned to read the whole hour.</p>
+          <p>One frame a second. Sound as well as picture.</p>
+          <p>It gave back a time, and the time was right.</p>
+        </div></li>
+        <li><span class="tc">0:30</span><div>
+          <h3>Vidi 1.5<span>July 2025</span></h3>
+          <p>Closer: the same ten minutes read twice, and one mark comes apart into two.</p>
+        </div></li>
+        <li><span class="tc">0:44</span><div>
+          <h3>Vidi 2<span>November 2025</span></h3>
+          <p>Not only when. Where.</p>
+          <p>A box that follows, a second at a time, and keeps its name through the cut.</p>
+        </div></li>
+        <li><span class="tc">1:00</span><div>
+          <h3>Vidi 2.5<span>January 2026</span></h3>
+          <p>Then it learned to check its own answer.</p>
+          <p>Supervision gave way to reinforcement: only what could be verified was kept.</p>
+          <p class="fp-aside">On screen, quietly: not every line goes up &#8212; Vidi 2 still leads on temporal precision.</p>
+        </div></li>
+        <li><span class="tc">1:14</span><div>
+          <h3>Vidi 3</h3>
+          <p>Speech, text on screen, music, boxes, shots.</p>
+          <p>All of it, in one pass.</p>
+        </div></li>
+        <li><span class="tc">1:26</span><div>
+          <p>when &#8594; where &#8594; who and what &#8594; what to do with it.</p>
+          <p><strong>Vidi 3</strong><br>Intelligent Editing Team, Intelligent Creation, ByteDance Inc.</p>
+        </div></li>
+      </ol>
+    </details>
+
+  </div>
+</section>
+
+<!-- ─────────────────────────── developer ─────────────────────────── -->
+<section class="section dev" id="output">
+  <div class="wrap">
+    <h2>What you get back.</h2>
+    <p class="lede">Plain JSON, one array per capability, times in seconds and boxes in source pixels.</p>
+    <div class="dev-grid">
+      <div>
+        <table class="shape">
+          <tbody>
+            <tr><td>shots[]</td><td><code>index</code>, <code>start</code>, <code>end</code>, <code>desc</code></td></tr>
+            <tr><td>chapters[]</td><td><code>start</code>, <code>end</code>, <code>title</code>, <code>summary</code></td></tr>
+            <tr><td>retrieval[]</td><td><code>query</code> and <code>segments[]</code> of <code>start</code>, <code>end</code>, <code>score</code>, <code>why</code></td></tr>
+            <tr><td>grounding[]</td><td><code>query</code> and <code>tracks[]</code> of <code>label</code>, <code>start</code>, <code>end</code>, <code>boxes</code> keyed by timestamp</td></tr>
+            <tr><td>qa[]</td><td><code>q</code>, <code>a</code>, <code>evidence[]</code> of <code>start</code>, <code>end</code></td></tr>
+            <tr><td>mmtr[]</td><td><code>reference</code> (image, clip or sound), <code>task</code>, and <code>ranges[]</code> of <code>start</code>, <code>end</code></td></tr>
+            <tr><td>dialogue</td><td><code>speakers</code> and <code>lines[]</code> of <code>start</code>, <code>end</code>, <code>speaker</code>, <code>text</code></td></tr>
+            <tr><td>highlights</td><td><code>summary</code> and <code>segments[]</code> of <code>start</code>, <code>end</code>, <code>title</code>, <code>description</code></td></tr>
+            <tr><td>audio</td><td><code>transcript[]</code> of <code>kind</code> (speech, sound, music), <code>who</code>, <code>text</code>; <code>key_points[]</code> and <code>sounds[]</code> of <code>label</code>, <code>text</code></td></tr>
+            <tr><td>parsing</td><td><code>tracks[]</code> of <code>id</code>, <code>type</code>, <code>category</code>, <code>name</code>, <code>shots</code>, <code>boxes</code></td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:18px">Boxes are <code>[x, y, w, h]</code> in the source frame, keyed every eighth of a second; interpolate between keys for any time in between. An empty <code>segments</code> array means the model found nothing, and is returned as such.</p>
+      </div>
+      <div class="code">
+        <div class="tabs" role="tablist" aria-label="Sample output">
+          <button role="tab" id="tab1" aria-selected="true" aria-controls="pane1">dentist.json · chapters</button>
+          <button role="tab" id="tab2" aria-selected="false" aria-controls="pane2" tabindex="-1">shard.json · grounding</button>
+        </div>
+        <div class="pane on" id="pane1" role="tabpanel" aria-labelledby="tab1"><pre id="json1"></pre></div>
+        <div class="pane" id="pane2" role="tabpanel" aria-labelledby="tab2"><pre id="json2"></pre></div>
+        <div class="snip"><pre id="snip"></pre></div>
+        <div class="out" id="out"></div>
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-<!--       <video poster="" id="tree"  controls loop height="100%">
-        <source src="static/videos/banner_video.mp4"
-        type="video/mp4">
-      </video> -->
-      <img src="static/images/teaser2_5.png" width="1200" height="530" class="center">
-      <h2 class="subtitle has-text-centered">
-        Spatio-temporal grounding and temporal retrieval accuracy on the proposed benchmarks.
-      </h2>
-    </div>
-  </div>
-</section>
-<!-- End teaser video -->
-
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Video has emerged as the primary medium for communication and creativity on the Internet, driving strong 
-            demand for scalable, high-quality video production. Vidi models continue to evolve toward next-generation 
-            video creation and have achieved state-of-the-art performance in multimodal temporal retrieval (TR). In
-            its second release, Vidi2 advances video understanding with fine-grained spatio-temporal grounding (STG)
-            and extends its capability to video question answering (Video QA), enabling comprehensive multimodal
-            reasoning. Given a text query, Vidi2 can identify not only the corresponding timestamps but also the
-            bounding boxes of target objects within the output time ranges. This end-to-end spatio-temporal grounding
-            capability enables potential applications in complex editing scenarios, such as plot understanding, automatic
-            view switching, etc. To enable comprehensive evaluation of STG in practical settings, we introduce a new
-            benchmark, VUE-STG, which offers critical improvements over existing STG datasets in video duration,
-            query format, annotation quality, and evaluation metric. In addition, we upgrade the previous VUE-TR
-            benchmark to VUE-TR-V2, achieving a more balanced duration and query distribution. Remarkably, the
-            Vidi2 model substantially outperforms leading proprietary systems, such as Gemini 3 Pro Preview and GPT-5, 
-            on both VUE-TR-V2 and VUE-STG, while achieving competitive results with popular open-source models
-            with similar scale on video QA benchmarks. The latest Vidi2.5 offers significantly stronger STG capability
-            and slightly better TR and Video QA performance over Vidi2 by RL training. This update also introduces
-            a Vidi2.5-Think model to handle plot understanding with complex plot reasoning. To comprehensively
-            evaluate the performance of plot understanding, we propose a new benchmark named VUE-PLOT with
-            two tracks, Character and Reasoning. Notably, Vidi2.5-Think outperforms Gemini 3 Pro Preview on fine-grained 
-            character understanding with comparable performance on complex plot reasoning. Furthermore, we
-            demonstrate the effectiveness of Vidi2.5 on a challenging real-world application, video editing planning. The
-            post-trained variant Vidi-Edit can generate structured editing plans specifying narrative structure, audio
-            attributes, and visual editing intent, illustrating its strong potential for complex real-world tasks.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End paper abstract -->
-
-<!--Benchmark -->
-<section class="section" id="Benchmark">
-  <div class="container is-max-desktop content">
-      <h2 class="title">Benchmark</h2>
-
-        <h3 class="title">VUE-STG (Spatio-Temporal Grounding)</h3>
-        <div style="text-align: center;">
-          <img src="static/images/VUE_STG_data_table.png" width="800" class="center"> 
-        </div>
-        <p class="subtitle has-text-centered">
-          Duration distribution of videos in the proposed VUE-STG evaluation benchmark.
-        </p>
-        <br>
-        <h3 class="title">VUE-TR-V2 (Temporal Retrieval)</h3>
-        <div style="text-align: center;">
-          <img src="static/images/VUE_TR_V2_data_table.png" width="1200" class="center">
-        </div>
-        <p class="subtitle has-text-centered">
-          Duration distribution of videos in the proposed VUE-TR-V2 evaluation benchmark.
-        </p>
-        <div style="text-align: center;">
-          <img src="static/images/VUE_TR_V2_data_figure.png" width="778" class="center">
-        </div>
-        <p class="subtitle has-text-centered">
-          The distribution of query modality and format in the VUE-TR-V2 benchmark.
-        </p>
-        <br>
-        <h3 class="title">VUE-PLOT (Plot Understanding)</h3>
-        <div style="text-align: center;">
-          <img src="static/images/VUE_Plot_distribution.png" width="800" class="center">
-        </div>
-        <p class="subtitle has-text-centered">
-          Duration distribution of videos in the proposed VUE-PLOT evaluation benchmark.
-        </p>
-        <div style="text-align: center;">
-          <img src="static/images/VUE_Plot_figure.png" width="1200" class="center">
-        </div>
-        <p class="subtitle has-text-centered">
-          The speech duration distribution (left) and the bounding box area distribution (middle)
-          of the Character track of the VUE-PLOT benchmark and task type distribution (right) of the
-          Reasoning track.
-        </p>
-
-      <!-- <div style="text-align: center;">
-        <img src="static/images/data_table.png" width="1200" height="213" class="center">
-      </div>
-      <p class="subtitle has-text-centered">
-        Duration distribution of videos in the proposed VUE-TR evaluation benchmark.
-      </p>
-      <div style="text-align: center;">
-        <img src="static/images/data_figure.png" width="778" height="324" class="center">
-      </div>
-      <p class="subtitle has-text-centered">
-        The distribution of query modality and format in the VUE-TR benchmark.
-      </p> -->
-  </div>
-</section>
-<!--End Benchmark -->
-
-<section class="section hero" id="Table">
-  <div class="container is-max-desktop content">
-    <h2 class="title">Qualitative Results</h2>
-    <h3 class="title">Spatio-Temporal Grounding</h3>
-    <table class="styled-table"><tr><td>Input Video</td><td>Input Query</td><td>Duration</td><td>Result Clips with Tubes</td></tr>
-      <tr>
-        <td><iframe width="300" src="https://www.youtube.com/embed/NEkOTjPE97c?si=DpwoIY7VncBPD9OS" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-        <td>The man wearing a brown suit who is playing drums in an indoor setting</td><td>00:04:12</td>
-        <td style="width: 300px;"><video width="300" muted controls playsinline> <source src="static/videos/NEkOTjPE97c_0302_h264.mp4" type="video/mp4"></video></td>
-        <!-- <td><iframe src="static/videos/NEkOTjPE97c_0302_h264.mp4" width="300" ></iframe></td> -->
-      </tr>
-
-      <tr>
-        <td><iframe width="300" src="https://www.youtube.com/embed/vWrAfikM7Ck?si=vWrAfikM7Ck" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-        <td>The gorilla which is driving with two men.</td><td>00:16:19</td>
-        <td style="width: 300px;"><video width="300" muted controls playsinline> <source src="static/videos/vWrAfikM7Ck_0149_h264.mp4" type="video/mp4"></video></td>
-        <!-- <td><iframe src="static/videos/vWrAfikM7Ck_0149_h264.mp4" width="300" ></iframe></td> -->
-      </tr>
-      
-      <tr>
-        <td><iframe width="300" src="https://www.youtube.com/embed/nlxxx4vFpVA?si=Uz0qCcFt1fq6RYmu" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-        <td>a woman in glasses who is walking on street</td><td> 00:04:11</td>
-        <td style="width: 300px;"><video width="300" muted controls playsinline> <source src="static/videos/nlxxx4vFpVA_0317_h264.mp4" type="video/mp4"></video></td>
-        <!-- <td><iframe src="static/videos/nlxxx4vFpVA_0317_h264.mp4" width="300" ></iframe></td> -->
-      </tr>
-
-      <tr>
-        <td><iframe width="300" src="https://www.youtube.com/embed/czMuU8bq4jA?si=YIrQO40JJ-Xplkyj" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-        <td>The boy who stands outside a charming house with warm lights, beneath a starry night sky featuring a full moon.</td><td>00:02:00</td>
-        <td style="width: 300px;"><video width="300" muted controls playsinline> <source src="static/videos/czMuU8bq4jA_0027_h264.mp4" type="video/mp4"></video></td>
-        <!-- <td><iframe src="static/videos/czMuU8bq4jA_0027_h264.mp4" width="300" ></iframe></td> -->
-      </tr>
-
-      <tr>
-        <td><iframe width="300" height="300" src="https://www.youtube.com/embed/wC6OphnN-I0?si=HScBW2RURPnNMu0g" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-        <td>The glowing blue water beads in which the mango seed is placed, with its germination into a root and shoot visualized through a time-lapse sequence against a dark background</td><td>00:15:50</td>
-        <td style="width: 300px;"><video width="300" height="300" muted controls playsinline> <source src="static/videos/wC6OphnN-I0_0409_h264.mp4" type="video/mp4"></video></td>
-        <!-- <td><iframe src="static/videos/wC6OphnN-I0_0409_h264.mp4" width="300" height="300" ></iframe></td> -->
-      </tr>
-
+<!-- ─────────────────────────── benchmarks ─────────────────────────── -->
+<section class="section" id="benchmarks">
+  <div class="wrap">
+    <h2>Benchmarks proposed for creation scenarios.</h2>
+    <p class="lede">Across the Vidi series, we propose the VUE benchmark suite for creation scenarios. It evaluates how models find moments, locate and track entities, understand storylines, and parse video structure.</p>
+    <table class="bench">
+      <caption class="sr">Benchmarks proposed for creation scenarios</caption>
+      <thead><tr><th scope="col">Benchmark</th><th scope="col">What it measures</th></tr></thead>
+      <tbody>
+        <tr><td>VUE-STG</td><td>Spatio-temporal grounding: whether the returned box lands on the thing the query named, in the frames where it actually appears.</td></tr>
+        <tr><td>VUE-TR-V2</td><td>Temporal retrieval: whether the returned start and end times cover the moment a natural-language query asks for.</td></tr>
+        <tr><td>VUE-PLOT</td><td>Plot understanding: questions that need the whole story rather than a single frame.</td></tr>
+        <tr><td>VUE-VP</td><td>Video parsing: entity tracklets, identity consistency, shot-boundary detection and speaker-attributed transcription, evaluated on their respective task splits.</td></tr>
+      </tbody>
     </table>
-    <br>
-    <h3 class="title">Temporal Retrieval</h3>
-    <!-- <td>Video Id</td> -->
-  <table class="styled-table"><tr><td>Input Video</td><td>Input Query</td><td>Duration</td><td>Ground Truth</td><td>Prediction</td><td>IOU</td><td>Result Clips</td></tr>
-    <tr>
-      <td><iframe width="200" height="300" src="https://www.youtube.com/embed/JtoXTI2uouA?si=Cl15eBvgZhFC-xOb" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-      <td>basketball statue</td><td>00:00:46</td><td>00:00:13-00:00:30</td><td>00:00:13-00:00:31</td><td>0.94</td>
-      <td style="width: 200px;"><video width="200" height="300" muted controls playsinline> <source src="static/videos/JtoXTI2uouA_13_30_256.mp4" type="video/mp4"></video></td>
-      <!-- <td><iframe src="static/videos/JtoXTI2uouA_13_30_256.mp4" width="200" height="300"></iframe></td> -->
-    </tr>
-    <tr>
-      <!-- <td>Dor8rxFro8o</td> -->
-      <td><iframe width="200" src="https://www.youtube.com/embed/Dor8rxFro8o?si=9Sl-mtXtEoAqnTPq" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-      <td>gymnasium</td><td>00:01:29</td><td>00:00:00-00:01:28</td><td>00:00:00-00:01:29</td><td>0.99</td>
-      <td style="width: 200px;"><video width="200" muted controls playsinline> <source src="static/videos/Dor8rxFro8o_0_88_256.mp4" type="video/mp4"></video></td>
-      <!-- <td><iframe src="static/videos/Dor8rxFro8o_0_88_256.mp4" width="200"></iframe></td> -->
-    </tr>
-    <tr>
-      <!-- <td>cCFE8uIHvnQ</td> -->
-      <td><iframe width="200" src="https://www.youtube.com/embed/cCFE8uIHvnQ?si=QOVwh7GztjVOn8HL" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-      <td>people assembling sculptures on beach</td><td>00:01:30</td><td>00:00:24-00:00:33</td><td>00:00:24-00:00:33</td><td>1.00</td>
-      <td style="width: 200px;"><video width="200" muted controls playsinline> <source src="static/videos/cCFE8uIHvnQ_24_32_256.mp4" type="video/mp4"></video></td>
-      <!-- <td><iframe src="static/videos/cCFE8uIHvnQ_24_32_256.mp4" width="200"></iframe></td> -->
-    </tr>
-    <tr>
-      <td><iframe width="200" src="https://www.youtube.com/embed/AYM65NL5714?si=yfbUPafw0rDdX8L9" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-      <td>Euripides, has most surviving work like 'Medea' and 'The Bacchae', debut in 455 BC. He is a corner stone of greek education in the Hellenistic period.</td><td>00:05:10</td><td>00:04:22-00:04:41</td><td>00:04:20-00:04:35</td><td>0.62</td>
-      <td><video width="200" muted controls playsinline> <source src="static/videos/AYM65NL5714_260_274_256.mp4" type="video/mp4"></video></td>
-      <!-- <td><iframe src="static/videos/AYM65NL5714_260_274_256.mp4" width="200"></iframe></td> -->
-    </tr>
-    <tr>
-      <!-- <td>Ll9xlNi2-mI</td> -->
-      <td><iframe width="200" src="https://www.youtube.com/embed/Ll9xlNi2-mI?si=jxq8FSpvV8JvWfhy" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-      <td>Jennifer Nagel self-introduction</td><td>00:10:02</td><td>00:00:07-00:00:16</td><td>00:00:07-00:00:17</td><td>0.90</td>
-      <td style="width: 200px;"><video width="200" muted controls playsinline> <source src="static/videos/Ll9xlNi2-mI_7_16_256.mp4" type="video/mp4"></video></td>
-      <!-- <td><iframe src="static/videos/Ll9xlNi2-mI_7_16_256.mp4" width="200"></iframe></td> -->
-    </tr>
-    <tr>
-      <!-- <td>MmQdTF0Grgc</td> -->
-      <td><iframe width="200" src="https://www.youtube.com/embed/MmQdTF0Grgc?si=CbNBeER0gDr1P3xW" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-      <td>divine wind</td><td>00:20:18</td><td>00:05:06-00:05:08</td><td>00:05:05-00:05:08</td><td>0.67</td>
-      <td style="width: 200px;"><video width="200" muted controls playsinline> <source src="static/videos/MmQdTF0Grgc_305_307_256.mp4" type="video/mp4"></video></td>
-      <!-- <td><iframe src="static/videos/MmQdTF0Grgc_305_307_256.mp4" width="200"></iframe></td> -->
-    </tr>
-    <!-- <tr> -->
-      <!-- <td>QE-a2L1N59Q</td> -->
-      <!-- <td><iframe width="200" src="https://www.youtube.com/embed/QE-a2L1N59Q?si=8BiDpXEPkXQe8DZ5" title="YouTube video player" frameborder="0" allow="accelerometer; ; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td> -->
-      <!-- <td>A presentation demonstrates the development and evolution of the market from its introduction to maturity.</td><td>00:47:43</td><td>00:06:44-00:12:38</td><td>00:06:43-00:12:32</td><td>0.98</td> -->
-      <!-- <td><video controls loop width="200" height="100%"><source src="static/videos/QE-a2L1N59Q_403_751_256.mp4" type="video/mp4"></video></td> -->
-      <!-- <td><iframe src="static/videos/QE-a2L1N59Q_403_751_256.mp4" width="200"></iframe></td> -->
-    <!-- </tr> -->
-    <tr>
-      <td><iframe width="200" src="https://www.youtube.com/embed/PxHpInG6iFo?si=_Qk1_v7vjgWVsU7V" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-      <td>FTC resources</td><td>00:59:35</td><td>00:43:41-00:44:17</td><td>00:43:31-00:44:15</td><td>0.74</td>
-      <td style="width: 200px;"><video width="200" muted controls playsinline> <source src="static/videos/PxHpInG6iFo_2611_2654_256.mp4" type="video/mp4"></video></td>
-      <!-- <td><iframe src="static/videos/PxHpInG6iFo_2611_2654_256.mp4" width="200"></iframe></td> -->
-    </tr>
-    <tr>
-      <td><iframe width="200" src="https://www.youtube.com/embed/wDKzPVJ0EjI?si=XLZDokOuh-98-GYl" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
-      <td>North Devon Marine Pioneer</td><td>01:24:45</td><td>00:00:00-00:02:31, 00:03:58-00:06:20, 00:13:32-00:16:01, 00:16:57-00:17:00, 00:47:21-01:03:10</td><td>00:00:00-00:02:33, 00:46:56-01:03:08</td><td>0.77</td>
-      <td style="width: 200px;">
-        <video width="200" muted controls playsinline> <source src="static/videos/wDKzPVJ0EjI_0_152_256.mp4" type="video/mp4"></video>
-        <video width="200" muted controls playsinline> <source src="static/videos/wDKzPVJ0EjI_2816_3787_256.mp4" type="video/mp4"></video>
-      </td>
-
-      <!-- <td><iframe src="static/videos/wDKzPVJ0EjI_0_152_256.mp4" width="200"></iframe>
-        <iframe src="static/videos/wDKzPVJ0EjI_2816_3787_256.mp4" width="200"></iframe></td> -->
-    </tr>
-  </table>
-</div>
-</section>
-
-<!-- Image carousel -->
-<section class="section", id="Applications">
-  <!-- <div class="hero-body"> -->
-    <div class="container is-max-desktop content">
-    <!-- <div class="container"> -->
-      <h2 class="title">Applications</h2>
-      <h3 class="title">Video Editing Planning</h3>
-      <div style="text-align: center;">
-          <img src="static/images/application_planner_cats.jpg" width="600" class="center">
-        </div>
-      <p class="subtitle has-text-centered">
-          Editing plan generation is an application designed to support practical video creation workflows. It takes raw video assets and optional user intents as input and produces a structured editing plan that specifies the narrative structure, voiceover content, audio attributes, and intended visual edits. The plan serves as a high-level, machine-readable specification for downstream video editing and rendering systems.
-        </p>
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item" style="text-align: center;">
-          <!-- TODO: Add poster image for better preview -->
-          <video class="center-video" id="video1" controls muted loop width="300" height="500" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/application_1.mp4" type="video/mp4">
-          </video>
-        </div>
-      <div class="item" style="text-align: center;">
-          <!-- TODO: Add poster image for better preview -->
-          <video class="center-video" id="video2" controls muted loop width="300" height="500" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/application_2.mp4" type="video/mp4">
-          </video>
-        </div>
-      <div class="item" style="text-align: center;">
-          <!-- TODO: Add poster image for better preview -->
-          <video class="center-video" id="video3" controls muted loop width="300" height="500" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/application_3.mp4" type="video/mp4">
-          </video>
-        </div>
-  </div>
-<!-- </div> -->
-</div>
-</section>
-<!-- End image carousel -->
-
-<!-- Image carousel -->
-<section class="section", id="News">
-  <!-- <div class="hero-body"> -->
-    <div class="container is-max-desktop content">
-    <!-- <div class="container"> -->
-      <h2 class="title">News</h2>
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <img src="static/images/product_1.png" alt="🎬 Smart Split" loading="lazy"/>
-        <!-- TODO: Replace with description of this result -->
-        <p class="subtitle has-text-centered">
-          🎬 <a href="https://newsroom.tiktok.com/new-ai-powered-tools-to-make-it-easier-to-create-and-share-on-tiktok?lang=en">Smart Split</a>
-        </p>
-        <p class="subtitle has-text-centered">
-          Automatically clips, reframes, captions, and transcribes long videos into short, TikTok-ready moments. (Inc. <a href="https://www.inc.com/maria-jose-gutierrez-chavez/tiktoks-new-ai-tools-will-make-it-easier-for-creators-to-produce-viral-content/91257209">Article</a>, Mashable <a href="https://mashable.com/article/hurricane-melissa-eyewall-breached">Article</a>)
-        </p>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/product_2.jpeg" alt="🧠 AI Outline" loading="lazy"/>
-        <p class="subtitle has-text-centered">
-          🧠 <a href="https://newsroom.tiktok.com/new-ai-powered-tools-to-make-it-easier-to-create-and-share-on-tiktok?lang=en">AI Outline</a>
-        </p>
-        <p class="subtitle has-text-centered">
-          Helps creators turn a simple prompt or trending topic into structured titles, hooks, and outlines.  (Inc. <a href="https://www.inc.com/maria-jose-gutierrez-chavez/tiktoks-new-ai-tools-will-make-it-easier-for-creators-to-produce-viral-content/91257209">Article</a>, Mashable <a href="https://mashable.com/article/hurricane-melissa-eyewall-breached">Article</a>)
-        </p>
-      </div>
-  </div>
-<!-- </div> -->
-</div>
-</section>
-<!-- End image carousel -->
-
-
-<!--BibTex citation -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>
-        @article{Vidi2026vidi2.5,
-          title={Vidi2.5: Large Multimodal Models for Video 
-                  Understanding and Creation},
-          author={Vidi Team, Chia-Wen Kuo, Chuang Huang, Dawei Du, 
-                  Fan Chen, Fanding Lei, Feng Gao, Guang Chen, 
-                  Haoji Zhang, Haojun Zhao, Jin Liu, Jingjing Zhuge,
-                  Lili Fang, Lingxi Zhang, Longyin Wen, Lu Guo,
-                  Lu Xu, Lusha Li, Qihang Fan, Rachel Deng, 
-                  Shaobo Fang, Shu Zhang, Sijie Zhu, Stuart Siew, 
-                  Weiyan Tao, Wen Zhong, Xiaohui Shen, Xin Gu, 
-                  Ye Yuan, Yicheng He, Yiming Cui, Zhenfang Chen,
-                  Zhihua Wu, Zuhua Lin},
-          journal={arXiv preprint arXiv:2511.19529},
-          year={2026}
-        }
-
-        @article{Vidi2025vidi,
-          title={Vidi: Large Multimodal Models for Video 
-                  Understanding and Editing},
-          author={Vidi Team, Celong Liu, Chia-Wen Kuo, Dawei Du, 
-                  Fan Chen, Guang Chen, Jiamin Yuan, Lingxi Zhang,
-                  Lu Guo, Lusha Li, Longyin Wen, Qingyu Chen, 
-                  Rachel Deng, Sijie Zhu, Stuart Siew, Tong Jin, 
-                  Wei Lu, Wen Zhong, Xiaohui Shen, Xin Gu, Xing Mei, 
-                  Xueqiong Qu, Zhenfang Chen},
-          journal={arXiv preprint arXiv:2504.15681},
-          year={2025}
-        }
-      </code></pre>
+    <div class="cta" style="margin-top:22px">
+      <a class="btn btn-primary" href="benchmarks.html">See the benchmarks</a>
+      <a class="btn btn-quiet" href="https://arxiv.org/abs/2612.21337" data-report="latest">Research report</a>
     </div>
+    <p class="note" style="margin-top:18px">Methods and results: <a href="https://arxiv.org/abs/2612.21337" data-report="latest">technical report</a>. Earlier reports are collected in <a class="chapter-link" href="#history">the Vidi family history</a>.</p>
+  </div>
 </section>
-<!--End BibTex citation -->
 
-
-  <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
-      </div>
+<!-- ─────────────────────────── close ─────────────────────────── -->
+<section class="section close" id="run">
+  <div class="wrap">
+    <h2>Run it on a clip.</h2>
+    <p class="lede">Everything above came from seven of the twelve sample films. Take Vidi a video of your own in the hosted demo and ask it the same ten questions.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://vidi.byteintl.com/">Open the demo</a>
+      <a class="btn" href="benchmarks.html">See the benchmarks</a>
     </div>
+    <div class="lnks">
+      <a href="https://arxiv.org/abs/2612.21337" data-report="latest">Research report</a>
+      <a href="https://github.com/bytedance/vidi">Code — github.com/bytedance/vidi</a>
+      <a href="https://vidi.byteintl.com/">Live demo — vidi.byteintl.com</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap fgrid">
+    <span>Sample films: AI-generated short films. No third-party footage.</span>
+    <span>Vidi — ByteDance. <a href="https://github.com/bytedance/vidi">Code</a>,
+      <a href="https://arxiv.org/abs/2612.21337" data-report="latest">report</a>,
+      <a href="https://vidi.byteintl.com/">live demo</a>.</span>
   </div>
 </footer>
 
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-<script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=200&t=n&d=-9L2vbfYziUTxLtDI5qacjl-usVkRyq6FQk75KfgU9U'></script>
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
-
+<script src="assets/samples.js?v=1797310303038856280"></script>
+<script src="assets/site.js?v=1797310303038856280"></script>
+<script src="assets/homepage.js?v=1797310303038856280"></script>
+<script src="assets/section-flow.js?v=1797310303038856280"></script>
+</body>
+</html>
